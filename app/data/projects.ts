@@ -60,7 +60,8 @@ export const projects: Project[] = [
     resumeHighlights: [
       "Developed a native iOS app for Káapeh México so coffee producers in Chiapas can monitor and manage coffee plot health.",
       "Integrated a Core ML vision model for on-device plant disease detection and real-time agronomic recommendations.",
-      "Used MLX for on-device translation from Spanish to Tsotsil.",
+      "Used Foundation Models to turn the Core ML analysis into a diagnosis.",
+      "Used MLX for on-device translation between Spanish and Tsotsil, in a team of five.",
     ],
     technologies: ["Swift", "Core ML", "MLX"],
     links: [{ label: "GitHub", href: "https://github.com/brew-kafe/brew-app" }],
@@ -106,6 +107,7 @@ export const projects: Project[] = [
     impact:
       "Connected environmental data to a few clear actions instead of a wall of numbers.",
     resumeHighlights: [
+      "Won the Sustainability Challenge at Swift Challenge Fest with my team.",
       "Co-developed a SwiftUI app with heat safety alerts, shelter locations, and preparedness tools.",
       "Built a Cool Zones map with MapKit and CoreLocation for nearby shelters and Apple Maps navigation.",
       "Integrated OpenWeather for live heat index monitoring and SwiftData for on-device assessments and alerts.",

@@ -1,9 +1,15 @@
 const experience = [
   {
-    company: "Softtek",
+    company: "Trayecto",
     role: "Software Engineer Intern",
     period: "June 2026 — present",
-    description: "On the Innovation Team, I build an enterprise membership platform with NestJS, Next.js, SQL Server, and Azure. I work on identity and membership flows, automated tests, and TypeScript refactors.",
+    description: "Migrated the Universidad del Transporte codebase to .NET 10 and Angular 21, using Claude Code to speed up error triage. Built full-stack tracking for tractor driving practice and set up Azure DevOps pipelines for four environments.",
+  },
+  {
+    company: "Softtek",
+    role: "Software Engineer Intern",
+    period: "June — December 2026",
+    description: "On the Innovation Team, I work on an enterprise membership platform with Next.js, NestJS, SQL Server, and Azure: 39 fixes and 4 features across 18 approved pull requests, including member search, identity validation, and an audit-backed change log.",
   },
   {
     company: "Cipheria",
@@ -15,8 +21,8 @@ const experience = [
 
 export default function Experience() {
   return (
-    <section className="experience" id="experience" aria-labelledby="experience-title">
-      <h2 id="experience-title">Experience</h2>
+    <section className="section experience" id="experience" aria-labelledby="experience-title">
+      <h2 className="section-title" id="experience-title">Experience</h2>
       <ul className="experience-list">
         {experience.map((job) => (
           <li key={job.company}>

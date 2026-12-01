@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from "react"
 import { FileText, Github, Linkedin } from "lucide-react"
-import GradientField from "./GradientField"
 
 const links = [
   { href: "https://github.com/bashlui", label: "GitHub", Icon: Github },
@@ -72,10 +71,9 @@ export default function ExpandingFooter() {
   return (
     <footer className="expand-footer" id="contact">
       <div className="expand-footer-card">
-        <GradientField variant="warm" />
         <div className="expand-footer-panel">
-        <p className="expand-kicker">Monterrey</p>
-        <h2 id="contact-title">Let’s make something useful.</h2>
+        <p className="expand-kicker">I’m always glad to meet new people.</p>
+        <h2 id="contact-title">Let’s build something together.</h2>
         <a className="expand-mail" href="mailto:thisisantonio_@outlook.com">
           thisisantonio_@outlook.com
         </a>
