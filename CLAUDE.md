@@ -4,8 +4,8 @@ Next.js 15 / React 19 / TypeScript portfolio site.
 
 ## Design system
 
-- Minimalist, artistic construction sheet: black and white with pale blue
-  drafting guides. The wordmark is the one bold element.
+- Minimalist and artistic: black and white with a muted blue accent. The
+  wordmark is the one bold element and is shown without construction guides.
 - The wordmark is original geometry in the spirit of circle-and-tangent logo
   construction: letters are chains of circles joined by outer tangents.
 - Geist Sans carries all type. Geist Mono is loaded but reserved.
@@ -19,8 +19,9 @@ Next.js 15 / React 19 / TypeScript portfolio site.
 | File | Purpose |
 |---|---|
 | `app/components/Portfolio.tsx` | Main one-page composition |
-| `app/components/Wordmark.tsx` | Hero wordmark and construction-line toggle |
-| `app/components/Glyphs.tsx` | SVG fill and guides generated from circle chains |
+| `app/components/Wordmark.tsx` | Hero wordmark and its CSS write-on entrance (`intro-*` keyframes) |
+| `app/components/IntroSkip.tsx` | Finishes the entrance on scroll, tap, or key press |
+| `app/components/Glyphs.tsx` | SVG fill generated from circle chains |
 | `app/data/wordmark.ts` | Letter and emblem geometry |
 | `app/components/AiPractice.tsx` | AI in the workflow and in products |
 | `app/components/OffTheClock.tsx` | DJing, teamwork, and community |

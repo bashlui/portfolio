@@ -5,14 +5,13 @@
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 }
 
-/* A logo construction sheet: paper, ink, and the pale blue of drafting guides. */
+/* Paper and ink, with a muted blue accent. */
 :root {
   color-scheme: light;
   --background: #ffffff;
   --foreground: #0c0d0e;
   --muted: #585d61;
   --line: #dde3e6;
-  --guide: #7f9dad;
   --accent: #47697c;
   --inverse: #0c0d0e;
   --inverse-text: #ffffff;
@@ -30,7 +29,6 @@
     --foreground: #f2f3f3;
     --muted: #a6acb0;
     --line: #2a2f32;
-    --guide: #58798b;
     --accent: #9dc0d4;
     --inverse: #f2f3f3;
     --inverse-text: #0c0d0e;
@@ -65,16 +63,33 @@ a:hover { text-decoration: underline; }
 .hero { padding-top: clamp(1.5rem, 6vw, 4.5rem); }
 .wordmark svg { display: block; width: 100%; height: auto; overflow: visible; }
 .glyph-fill { fill: currentColor; }
-.glyph-guides, .sheet-guides { fill: none; stroke: var(--guide); stroke-width: 1; transition: opacity 300ms ease; }
-.glyph-guides *, .sheet-guides * { vector-effect: non-scaling-stroke; }
-.sheet-guides { opacity: 0.45; }
-.wordmark[data-guides="false"] :is(.glyph-guides, .sheet-guides) { opacity: 0; }
-.wordmark-toggle {
-  display: block; margin: 0.75rem 0 0 auto; padding: 0.5rem 0.9rem;
-  border: 1px solid var(--line); border-radius: 999px; background: none;
-  color: var(--muted); font: inherit; font-size: 0.75rem; cursor: pointer;
+
+/* Entrance: the logo is written mid-screen, then settles into the hero as the page arrives.
+   Every keyframe starts hidden and ends at the default style, so content never depends on it. */
+:root { --intro-settle: 1700ms; --intro-ease: cubic-bezier(0.16, 1, 0.3, 1); }
+.wordmark { animation: intro-settle 900ms cubic-bezier(0.76, 0, 0.24, 1) var(--intro-settle) backwards; }
+.ink-pen {
+  fill: none; stroke: white; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1 2;
+  animation: intro-write 560ms var(--intro-ease) backwards;
 }
-.wordmark-toggle[aria-pressed="true"] { border-color: var(--guide); color: var(--foreground); }
+.site-header, .hero-introduction, .page > .section, .expand-footer {
+  animation: intro-arrive 800ms var(--intro-ease) calc(var(--intro-settle) + 350ms) backwards;
+}
+/* From its resting spot to the vertical centre: half the viewport, less the header,
+   the hero's top padding and half the logo's own height. */
+@keyframes intro-settle {
+  from {
+    transform: translateY(max(0px, calc(
+      50svh - 5.25rem - clamp(1.5rem, 6vw, 4.5rem)
+      - (min(100vw, var(--page-width)) - 2 * var(--gutter)) * 0.106
+    )));
+  }
+}
+@keyframes intro-write {
+  from { stroke-dashoffset: 1; opacity: 0; }
+  1% { opacity: 1; }
+}
+@keyframes intro-arrive { from { opacity: 0; } }
 
 .hero-introduction { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); align-items: end; gap: clamp(2rem, 6vw, 5rem); padding-top: clamp(3rem, 7vw, 6rem); }
 .hero-introduction h1 { max-width: 15ch; margin: 0; font-size: clamp(2.4rem, 5.6vw, 4.25rem); font-weight: 500; line-height: 1.04; letter-spacing: -0.05em; text-wrap: balance; }
@@ -190,8 +205,6 @@ a:hover { text-decoration: underline; }
 .clock-second { stroke: var(--accent); stroke-width: 1.2; }
 .clock-pin { fill: var(--accent); }
 @media (max-width: 700px) {
-  .glyph-guides { stroke-width: 0.5; opacity: 0.45; }
-  .glyph-guides path { display: none; }
   .site-header nav { font-size: 0.78rem; gap: 0.75rem; }
   .site-mark { width: 2.25rem; }
   .hero-introduction, .ai-columns, .experience-list li, .tool-groups, .life-block { grid-template-columns: minmax(0, 1fr); }
@@ -205,6 +218,7 @@ a:hover { text-decoration: underline; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .glyph-guides, .sheet-guides, .life-dj img, .life-team, .expand-link-label, .expand-link-icon,
+  .ink-pen, .site-header, .hero-introduction, .page > .section, .expand-footer { animation: none; }
+  .wordmark { animation: intro-arrive 400ms ease-out backwards; }
   .work-details, .work-details[data-expanded="true"], .work-toggle, .work-project-link-label, .work-project-link-icon { transition: none; }
 }

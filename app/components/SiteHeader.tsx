@@ -1,11 +1,11 @@
-import { emblem, emblemSize } from "../data/wordmark"
+import { emblem, emblemViewBox } from "../data/wordmark"
 import { GlyphFill } from "./Glyphs"
 
 export default function SiteHeader() {
   return (
     <header className="site-header">
       <a className="site-mark" href="#top" aria-label="Antonio Bolaina, home">
-        <svg viewBox={`0 0 ${emblemSize.width} ${emblemSize.height}`} aria-hidden="true">
+        <svg viewBox={emblemViewBox} aria-hidden="true">
           <GlyphFill strokes={emblem} />
         </svg>
       </a>

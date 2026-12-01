@@ -56,15 +56,15 @@ const glyphs = {
 
 type Letter = keyof typeof glyphs
 
-// The oversized initial spans both rows and carries the flag to its left.
+// The oversized initial spans both rows.
 export const emblem: readonly Stroke[] = [
-  [[30, 34, 30], [92, 34, 30], [190, 34, 34]],
   [[190, 34, 34], [38, 197, 17]],
   [[190, 34, 34], [274, 191, 23]],
-  [[116, 114, 18], [123, 150, 11]],
 ]
 
 const EMBLEM_WIDTH = 297
+// Leftmost ink: the foot of the long diagonal.
+const EMBLEM_LEFT = 21
 const ROW_START = 262
 
 function rowWidth(word: readonly Letter[]) {
@@ -99,5 +99,7 @@ export const wordmark: readonly Stroke[] = [
   ...layoutRow(bottom, bottomStart, ROW_HEIGHT + ROW_GAP, bottomWidth),
 ]
 
-export const wordmarkSize = { width: Math.ceil(rowsEnd), height: ROW_HEIGHT * 2 + ROW_GAP }
-export const emblemSize = { width: EMBLEM_WIDTH, height: ROW_HEIGHT * 2 + ROW_GAP }
+const height = ROW_HEIGHT * 2 + ROW_GAP
+
+export const wordmarkViewBox = `${EMBLEM_LEFT} 0 ${Math.ceil(rowsEnd) - EMBLEM_LEFT} ${height}`
+export const emblemViewBox = `${EMBLEM_LEFT} 0 ${EMBLEM_WIDTH - EMBLEM_LEFT} ${height}`

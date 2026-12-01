@@ -3,7 +3,7 @@
 A minimalist portfolio for Antonio Bolaina, built with Next.js 15, React 19,
 TypeScript, and Tailwind CSS v4.
 
-The site is one page at `/`: a geometric wordmark with construction lines,
+The site is one page at `/`: a geometric wordmark,
 AI practice, selected work, experience, tools, life outside work (DJing,
 teamwork, community), and contact. It follows the visitor's light or dark theme.
 

@@ -1,31 +1,45 @@
-"use client"
+import type { Stroke } from "../data/wordmark"
+import { emblem, wordmark, wordmarkViewBox } from "../data/wordmark"
+import { GlyphFill } from "./Glyphs"
+import IntroSkip from "./IntroSkip"
 
-import { useState } from "react"
-import { wordmark, wordmarkSize } from "../data/wordmark"
-import { GlyphFill, GlyphGuides } from "./Glyphs"
+const LETTERS_START_MS = 380
+const LETTERS_SWEEP_MS = 720
+const letters = wordmark.slice(emblem.length)
+const startX = (stroke: Stroke) => stroke[0][0]
+const firstX = Math.min(...letters.map(startX))
+const spanX = Math.max(...letters.map(startX)) - firstX
 
-const { width, height } = wordmarkSize
-const BLEED = 28
+// The initial is written first, then both rows sweep in from left to right.
+function timing(stroke: Stroke, index: number) {
+  if (index < emblem.length) return { animationDelay: `${index * 220}ms`, animationDuration: "720ms" }
+  const delay = LETTERS_START_MS + ((startX(stroke) - firstX) / spanX) * LETTERS_SWEEP_MS
+  return { animationDelay: `${Math.round(delay)}ms` }
+}
 
 export default function Wordmark() {
-  const [showGuides, setShowGuides] = useState(true)
-
   return (
-    <div className="wordmark" data-guides={showGuides}>
-      <svg viewBox={`${-BLEED} ${-BLEED} ${width + BLEED * 2} ${height + BLEED * 2}`} role="img" aria-label="Antonio Bolaina">
-        <g className="sheet-guides" aria-hidden="true">
-          {[0, 100, 114, height].map((y) => (
-            <line key={y} x1={-BLEED} x2={width + BLEED} y1={y} y2={y} />
-          ))}
-          <line x1="215.7" y1={-BLEED} x2="17.7" y2={height + BLEED} />
-          <line x1="159.4" y1={-BLEED} x2="297" y2={height + BLEED} />
-        </g>
-        <GlyphFill strokes={wordmark} />
-        <GlyphGuides strokes={wordmark} />
+    <div className="wordmark">
+      <IntroSkip />
+      <svg viewBox={wordmarkViewBox} role="img" aria-label="Antonio Bolaina">
+        {wordmark.map((stroke, index) => (
+          <g key={index}>
+            {/* A fat centreline mask that draws on, uncovering the exact glyph shape. */}
+            <mask id={`ink-${index}`} maskUnits="userSpaceOnUse" x="0" y="-10" width="1100" height="240">
+              <polyline
+                className="ink-pen"
+                points={stroke.map(([x, y]) => `${x},${y}`).join(" ")}
+                pathLength={1}
+                strokeWidth={Math.max(...stroke.map(([, , r]) => r)) * 2 + 4}
+                style={timing(stroke, index)}
+              />
+            </mask>
+            <g mask={`url(#ink-${index})`}>
+              <GlyphFill strokes={[stroke]} />
+            </g>
+          </g>
+        ))}
       </svg>
-      <button className="wordmark-toggle" type="button" aria-pressed={showGuides} onClick={() => setShowGuides(!showGuides)}>
-        Construction lines
-      </button>
     </div>
   )
 }

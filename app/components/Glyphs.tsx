@@ -43,16 +43,3 @@ export function GlyphFill({ strokes }: { strokes: readonly Stroke[] }) {
     </g>
   )
 }
-
-export function GlyphGuides({ strokes }: { strokes: readonly Stroke[] }) {
-  return (
-    <g className="glyph-guides">
-      {uniqueNodes(strokes).map(([x, y, r]) => (
-        <g key={`${x}-${y}-${r}`}>
-          <circle cx={x} cy={y} r={r} />
-          <path d={`M${x - 3} ${y}h6M${x} ${y - 3}v6`} />
-        </g>
-      ))}
-    </g>
-  )
-}
