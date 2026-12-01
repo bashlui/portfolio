@@ -14,22 +14,22 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://ntonio.vercel.app"),
-  title: "Antonio Bolaina — Product engineer",
+  title: "Antonio Bolaina — Software engineer",
   description:
-    "Antonio Bolaina is a product engineer who uses AI every day and designs products that use it — on-device vision, native apps, and the interfaces that have to earn trust.",
+    "Antonio Bolaina is a software engineer in Monterrey who builds with AI: coding agents in the workflow, on-device models in the product.",
   openGraph: {
-    title: "Antonio Bolaina — Product engineer",
+    title: "Antonio Bolaina — Software engineer",
     description:
-      "I use AI every day. I also design the products that use it.",
+      "I build software with AI, and AI into software.",
     url: "https://ntonio.vercel.app",
     siteName: "Antonio Bolaina",
     type: "website",
   },
   twitter: {
     card: "summary",
-    title: "Antonio Bolaina — Product engineer",
+    title: "Antonio Bolaina — Software engineer",
     description:
-      "I use AI every day. I also design the products that use it.",
+      "I build software with AI, and AI into software.",
   },
 };
 

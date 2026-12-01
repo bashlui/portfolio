@@ -30,8 +30,8 @@ export default function Work() {
   }
 
   return (
-    <section className="work" id="work" aria-labelledby="work-title">
-      <h2 id="work-title">Selected work</h2>
+    <section className="section work" id="work" aria-labelledby="work-title">
+      <h2 className="section-title" id="work-title">Selected work</h2>
       <ul className="work-index">
         {projects.map((project) => {
           const isExpanded = expanded === project.slug

@@ -5,9 +5,9 @@ const toolGroups = [
     id: "ai-tools",
     title: "AI tools",
     tools: [
+      { name: "Claude Code", icon: "claude" },
+      { name: "Codex", icon: "openai" },
       { name: "Cursor", icon: "cursor" },
-      { name: "Claude", icon: "claude" },
-      { name: "ChatGPT", icon: "openai" },
     ],
   },
   {
@@ -36,8 +36,8 @@ const toolGroups = [
 
 export default function Tools() {
   return (
-    <section className="tools" id="tools" aria-labelledby="tools-title">
-      <h2 id="tools-title">Tools I use</h2>
+    <section className="section tools" id="tools" aria-labelledby="tools-title">
+      <h2 className="section-title" id="tools-title">Tools I use</h2>
       <div className="tool-groups">
         {toolGroups.map((group) => (
           <section className="tool-group" key={group.id} aria-labelledby={group.id}>
