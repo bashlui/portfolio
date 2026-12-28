@@ -90,11 +90,11 @@ export default function ExpandingFooter() {
 
         </div>
         <Halftone className="footer-halftone" />
-      </div>
-      <div className="expand-meta">
-        <span>Antonio Bolaina</span>
-        <MonterreyClock />
-        <span>© {new Date().getFullYear()}</span>
+        <div className="expand-meta">
+          <span>Antonio Bolaina</span>
+          <MonterreyClock />
+          <span>© {new Date().getFullYear()}</span>
+        </div>
       </div>
     </footer>
   )

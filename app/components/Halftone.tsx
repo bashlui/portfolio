@@ -7,6 +7,8 @@ const SHADES = 22
 /* The outer colors hold past these depths, so they still read where the dots thin out. */
 const COLOR_START = 0.14
 const COLOR_END = 0.68
+/* Past this width the band keeps its angle and exits through the top, clear of the footer text. */
+const MAX_RUN = 750
 const FRAME_MS = 1000 / 20
 const STOPS = ["--halftone-1", "--halftone-2", "--halftone-3", "--halftone-4"] as const
 
@@ -20,21 +22,22 @@ function readShades(canvas: HTMLCanvasElement) {
   })
 }
 
-/* A band that rises out of the bottom edge and leaves through the right one.
+/* A band that rises out of the bottom edge and climbs to the right.
    Dots are largest at its core and shrink to nothing at both edges. */
 function drawBand(context: CanvasRenderingContext2D, width: number, height: number, shades: string[], seconds: number) {
   const paths = shades.map(() => new Path2D())
-  const above = height * 0.24
-  const below = height * 0.46
+  const above = height * 0.2
+  const below = height * 0.36
   const rowGap = DOT_GAP / 2
+  const run = Math.min(width, MAX_RUN)
 
   for (let column = 0; column * DOT_GAP <= width + DOT_GAP; column++) {
     for (let row = 0; row * rowGap <= height + DOT_GAP; row++) {
       const x = column * DOT_GAP + (row % 2) * rowGap
       const y = row * rowGap
-      const across = x / width
-      const sway = Math.sin(across * 4.2 - seconds * 0.45) * 0.05
-      const center = height * (1.3 - 0.99 * across ** 1.2 + sway)
+      const across = x / run
+      const sway = Math.sin(across * 4.2 - seconds * 0.45) * 0.035
+      const center = height * (1.34 - 1.16 * across ** 1.2 + sway)
       const offset = y - center
       const reach = offset < 0 ? offset / above : offset / below
       if (Math.abs(reach) >= 1) continue
