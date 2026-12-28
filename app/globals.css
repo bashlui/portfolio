@@ -15,6 +15,11 @@
   --accent: #47697c;
   --inverse: #0c0d0e;
   --inverse-text: #ffffff;
+  --spectrum-blue: #2348f5;
+  --spectrum-cream: #fff0dc;
+  --spectrum-orange: #ff8f2b;
+  --spectrum-red: #e8382c;
+  --spectrum-ink: #060711;
   --clock-face: #fafafa;
   --clock-ink: #202020;
   --clock-tick: #999999;
@@ -32,6 +37,32 @@
     --accent: #9dc0d4;
     --inverse: #f2f3f3;
     --inverse-text: #0c0d0e;
+  }
+}
+
+/* The halftone passes through ink on light surfaces and through cream on dark ones.
+   The footer card is always the inverse of the page. */
+:root {
+  --halftone-1: var(--spectrum-blue);
+  --halftone-2: var(--spectrum-ink);
+  --halftone-3: var(--spectrum-red);
+  --halftone-4: var(--spectrum-orange);
+}
+.expand-footer-card {
+  --halftone-2: var(--spectrum-cream);
+  --halftone-3: var(--spectrum-orange);
+  --halftone-4: var(--spectrum-red);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --halftone-2: var(--spectrum-cream);
+    --halftone-3: var(--spectrum-orange);
+    --halftone-4: var(--spectrum-red);
+  }
+  .expand-footer-card {
+    --halftone-2: var(--spectrum-ink);
+    --halftone-3: var(--spectrum-red);
+    --halftone-4: var(--spectrum-orange);
   }
 }
 
@@ -167,6 +198,8 @@ a:hover { text-decoration: underline; }
   mask: var(--tool-icon) center / contain no-repeat;
 }
 .life-block { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.1fr); align-items: start; gap: 1.75rem; padding-block: 1.75rem; border-top: 1px solid var(--line); }
+.life-dj-copy { display: flex; flex-direction: column; align-self: stretch; }
+.life-halftone { display: block; flex: 1 1 0; width: 100%; min-height: 0; margin-top: 1.75rem; }
 .life-copy h3 { margin: 0; font-size: 1.25rem; font-weight: 500; letter-spacing: -0.035em; }
 .life-copy p { max-width: 42ch; margin: 0.75rem 0 0; color: var(--muted); font-size: 0.95rem; line-height: 1.65; }
 .life-list { max-width: 65ch; margin: 0; padding: 0; list-style: none; font-size: 0.95rem; line-height: 1.65; }
@@ -178,9 +211,12 @@ a:hover { text-decoration: underline; }
 .life-dj img:hover, .life-team:hover { filter: grayscale(0); }
 
 .expand-footer { margin-top: clamp(5rem, 10vw, 8rem); color: var(--foreground); }
-.expand-footer-card { background: var(--inverse); color: var(--inverse-text); }
+.expand-footer-card {
+  position: relative; overflow: hidden; background: var(--inverse); color: var(--inverse-text);
+}
+.footer-halftone { position: absolute; inset: 0 0 0 auto; width: 62%; height: 100%; pointer-events: none; }
 .expand-footer-panel {
-  display: flex; flex-direction: column; align-items: flex-start;
+  position: relative; z-index: 1; display: flex; flex-direction: column; align-items: flex-start;
   max-width: var(--page-width); margin: auto; padding: clamp(3.5rem, 8vw, 6rem) var(--gutter);
 }
 .expand-kicker { margin: 0 0 1.5rem; font-size: 0.95rem; }
@@ -209,6 +245,9 @@ a:hover { text-decoration: underline; }
   .site-mark { width: 2.25rem; }
   .hero-introduction, .ai-columns, .experience-list li, .tool-groups, .life-block { grid-template-columns: minmax(0, 1fr); }
   .experience-list li { gap: 0.9rem; }
+  .life-halftone { display: none; }
+  .footer-halftone { position: static; display: block; width: 100%; height: 11rem; }
+  .expand-footer-panel { padding-bottom: 1.5rem; }
   .tool-groups { gap: 1.75rem; }
   .ai-columns article + article { margin-top: 1.5rem; padding-left: 0; border-left: 0; border-top: 1px solid var(--foreground); }
   .ai-columns article { padding-right: 0; }

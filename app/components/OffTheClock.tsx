@@ -1,4 +1,5 @@
 import Image from "next/image"
+import Halftone from "./Halftone"
 
 export default function OffTheClock() {
   return (
@@ -6,9 +7,10 @@ export default function OffTheClock() {
       <h2 className="section-title" id="life-title">Off the clock</h2>
 
       <div className="life-block">
-        <div className="life-copy">
+        <div className="life-copy life-dj-copy">
           <h3>I DJ</h3>
           <p>Mixing is where I practice listening closely, trying things live and recovering fast when a transition goes wrong.</p>
+          <Halftone className="life-halftone" />
         </div>
         <div className="life-dj">
           <Image src="/photos/dj-mixing.jpg" alt="Antonio mixing on a DJ controller, with headphones on the table beside it" width={1050} height={1400} sizes="(max-width: 700px) 50vw, 380px" />
