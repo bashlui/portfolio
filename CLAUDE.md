@@ -8,6 +8,8 @@ Next.js 15 / React 19 / TypeScript portfolio site.
   wordmark is the one bold element and is shown without construction guides.
 - The wordmark is original geometry in the spirit of circle-and-tangent logo
   construction: letters are chains of circles joined by outer tangents.
+- The halftone band is the one place with full color: the `--spectrum-*` tokens
+  (blue, cream, orange, red) are reserved for it.
 - Geist Sans carries all type. Geist Mono is loaded but reserved.
 - Light and dark palettes follow `prefers-color-scheme`. Buttons stay
   physically static. Motion respects `prefers-reduced-motion`.
@@ -21,6 +23,7 @@ Next.js 15 / React 19 / TypeScript portfolio site.
 | `app/components/Portfolio.tsx` | Main one-page composition |
 | `app/components/Wordmark.tsx` | Hero wordmark and its CSS write-on entrance (`intro-*` keyframes) |
 | `app/components/IntroSkip.tsx` | Finishes the entrance on scroll, tap, or key press |
+| `app/components/Halftone.tsx` | Canvas halftone band in the footer and DJ block; colors from `--halftone-*` tokens |
 | `app/components/Glyphs.tsx` | SVG fill generated from circle chains |
 | `app/data/wordmark.ts` | Letter and emblem geometry |
 | `app/components/AiPractice.tsx` | AI in the workflow and in products |

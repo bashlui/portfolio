@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react"
 import { FileText, Github, Linkedin } from "lucide-react"
+import Halftone from "./Halftone"
 
 const links = [
   { href: "https://github.com/bashlui", label: "GitHub", Icon: Github },
@@ -88,6 +89,7 @@ export default function ExpandingFooter() {
         </nav>
 
         </div>
+        <Halftone className="footer-halftone" />
       </div>
       <div className="expand-meta">
         <span>Antonio Bolaina</span>
